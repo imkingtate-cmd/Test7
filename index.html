@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SOVEREIGN">
+<title>SOVEREIGN — King Tate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;padding:0;background:#000005!important;height:100%;overflow:hidden;}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+:root{
+  --void:#000005;--surface:#080814;--surface2:#0c0c1c;--border:#1a1a3a;--border2:#252550;
+  --purple:#7000ff;--purple2:#aa44ff;--blue:#4488ff;--blue2:#66aaff;
+  --white:#e8e8ff;--white2:#aaaacc;--white3:#666688;
+  --gold:#ffcc44;--green:#00ff88;--pink:#ff2878;--red:#ff3344;
+}
+body{font-family:'Rajdhani',sans-serif;color:var(--white);overscroll-behavior:none;}
+
+/* BG */
+.bg-void{position:fixed;inset:0;pointer-events:none;z-index:0;
+background:radial-gradient(ellipse at 50% 0%,rgba(68,136,255,0.07) 0%,transparent 60%),
+radial-gradient(ellipse at 100% 100%,rgba(112,0,255,0.05) 0%,transparent 50%);}
+.bg-grid{position:fixed;inset:0;pointer-events:none;z-index:0;
+background-image:linear-gradient(rgba(68,136,255,0.02) 1px,transparent 1px),
+linear-gradient(90deg,rgba(68,136,255,0.02) 1px,transparent 1px);
+background-size:44px 44px;}
+.bg-scan{position:fixed;inset:0;pointer-events:none;z-index:1;
+background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(68,136,255,0.01) 2px,rgba(68,136,255,0.01) 4px);}
+
+/* LOADER */
+#loader{position:fixed;inset:0;background:var(–void);z-index:9999;
+display:flex;flex-direction:column;align-items:center;justify-content:center;
+transition:opacity 0.6s;}
+#loader.out{opacity:0;pointer-events:none;}
+#loader.gone{display:none!important;}
+.gate{width:120px;height:120px;position:relative;margin-bottom:28px;}
+.gate-ring{position:absolute;inset:0;border-radius:50%;border:1px solid var(–blue);
+opacity:0;animation:ringOut 2.5s ease-out infinite;}
+.gate-ring:nth-child(2){animation-delay:0.3s;border-color:var(–purple);}
+.gate-ring:nth-child(3){animation-delay:0.6s;}
+.gate-ring:nth-child(4){animation-delay:0.9s;border-color:rgba(112,0,255,0.4);}
+@keyframes ringOut{0%{transform:scale(0.2);opacity:0.9;}100%{transform:scale(1.5);opacity:0;}}
+.gate-orbit{position:absolute;inset:0;animation:orbit 3s linear infinite;}
+.gate-dot{position:absolute;top:-4px;left:50%;margin-left:-4px;
+width:8px;height:8px;border-radius:50%;background:var(–blue);box-shadow:0 0 10px var(–blue);}
+@keyframes orbit{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+.gate-core{position:absolute;inset:30px;border-radius:50%;
+background:radial-gradient(circle,var(–blue),var(–purple));
+box-shadow:0 0 30px var(–blue),0 0 60px var(–purple);
+animation:corePulse 1.5s ease-in-out infinite;}
+@keyframes corePulse{0%,100%{transform:scale(0.88);}50%{transform:scale(1.1);}}
+.l-sys{font-family:‘Orbitron’,monospace;font-size:9px;letter-spacing:4px;color:var(–blue2);
+margin-bottom:6px;opacity:0;animation:fadeUp 0.6s 0.5s forwards;}
+.l-title{font-family:‘Orbitron’,monospace;font-size:28px;font-weight:900;letter-spacing:6px;
+color:#fff;text-shadow:0 0 20px var(–blue),0 0 50px var(–purple);
+margin-bottom:4px;opacity:0;animation:fadeUp 0.6s 0.7s forwards;}
+.l-hunter{font-family:‘Share Tech Mono’,monospace;font-size:10px;letter-spacing:3px;color:var(–blue2);
+margin-bottom:28px;opacity:0;animation:fadeUp 0.6s 0.9s forwards;}
+.l-notice{background:rgba(68,136,255,0.12);border:1px solid rgba(68,136,255,0.4);border-radius:6px;
+padding:12px 20px;text-align:center;max-width:290px;
+opacity:0;animation:fadeUp 0.6s 1.1s forwards;}
+.l-notice-title{font-family:‘Orbitron’,monospace;font-size:8px;color:var(–blue2);letter-spacing:2px;margin-bottom:6px;}
+.l-notice-body{font-size:12px;color:var(–white2);line-height:1.7;}
+.l-quote{font-size:11px;color:var(–white3);font-style:italic;margin-top:16px;max-width:280px;text-align:center;
+opacity:0;animation:fadeUp 0.6s 1.3s forwards;line-height:1.5;}
+.l-bar{width:220px;height:2px;background:var(–border2);border-radius:1px;overflow:hidden;
+margin-top:20px;opacity:0;animation:fadeUp 0.6s 1.5s forwards;}
+.l-bar-fill{height:100%;width:0%;background:linear-gradient(90deg,var(–blue),var(–purple));
+animation:barFill 2.2s 1.6s forwards;box-shadow:0 0 8px var(–blue);}
+@keyframes barFill{to{width:100%;}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+
+/* APP */
+#app{position:fixed;inset:0;display:flex;flex-direction:column;z-index:2;
+padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);}
+
+/* HUNTER CARD */
+#hcard{flex-shrink:0;background:linear-gradient(135deg,var(–surface),rgba(112,0,255,0.05));
+border-bottom:1px solid var(–border);padding:11px 14px 9px;position:relative;overflow:hidden;}
+#hcard::before{content:’’;position:absolute;top:0;left:0;right:0;height:1px;
+background:linear-gradient(90deg,transparent,var(–blue),var(–purple),transparent);}
+.hc-top{display:flex;justify-content:space-between;align-items:flex-start;}
+.hc-name{font-family:‘Orbitron’,monospace;font-size:17px;font-weight:900;color:var(–white);
+letter-spacing:2px;text-shadow:0 0 15px var(–blue);}
+.hc-class{font-family:‘Share Tech Mono’,monospace;font-size:8px;color:var(–blue2);letter-spacing:2px;margin-top:2px;}
+.hc-lvl{font-family:‘Orbitron’,monospace;font-size:32px;font-weight:900;color:var(–blue2);
+text-align:right;line-height:1;text-shadow:0 0 20px var(–blue);}
+.hc-lvl-lbl{font-family:‘Share Tech Mono’,monospace;font-size:7px;color:var(–white3);letter-spacing:2px;text-align:right;}
+.rank-badge{font-family:‘Orbitron’,monospace;font-size:9px;font-weight:700;
+padding:3px 9px;border-radius:3px;letter-spacing:2px;display:inline-block;margin-top:3px;}
+.rank-E{background:rgba(100,100,100,0.2);color:#888;border:1px solid #444;}
+.rank-D{background:rgba(0,200,100,0.15);color:#00c864;border:1px solid #00c864;}
+.rank-C{background:rgba(0,150,255,0.15);color:#0096ff;border:1px solid #0096ff;}
+.rank-B{background:rgba(150,0,255,0.15);color:#9600ff;border:1px solid #9600ff;}
+.rank-A{background:rgba(112,0,255,0.2);color:var(–purple);border:1px solid var(–purple);box-shadow:0 0 10px rgba(112,0,255,0.3);}
+.rank-S{background:rgba(255,204,68,0.15);color:var(–gold);border:1px solid var(–gold);box-shadow:0 0 12px rgba(255,204,68,0.3);}
+.rank-NL{background:rgba(255,68,68,0.15);color:#ff4444;border:1px solid #ff4444;box-shadow:0 0 14px rgba(255,68,68,0.4);}
+.rank-SM{background:linear-gradient(135deg,rgba(112,0,255,0.3),rgba(68,136,255,0.3));color:var(–white);border:1px solid var(–blue);box-shadow:0 0 20px rgba(112,0,255,0.5);}
+
+.hc-div{height:1px;background:linear-gradient(90deg,transparent,var(–border2),transparent);margin:9px 0;}
+.hc-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-bottom:9px;}
+.stat-box{background:rgba(0,0,0,0.3);border:1px solid var(–border);border-radius:4px;padding:5px 4px;text-align:center;}
+.stat-val{font-family:‘Orbitron’,monospace;font-size:14px;font-weight:700;color:var(–blue2);}
+.stat-lbl{font-family:‘Share Tech Mono’,monospace;font-size:7px;color:var(–white3);letter-spacing:1px;margin-top:1px;}
+.xp-labels{display:flex;justify-content:space-between;font-family:‘Share Tech Mono’,monospace;font-size:8px;color:var(–white3);margin-bottom:3px;}
+.xp-track{height:6px;background:rgba(0,0,0,0.4);border-radius:3px;overflow:hidden;border:1px solid var(–border);margin-bottom:8px;}
+.xp-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(–purple),var(–blue),#aabbff);transition:width 0.6s ease;box-shadow:0 0 10px var(–blue);}
+.hc-chips{display:flex;gap:5px;overflow-x:auto;margin-bottom:7px;}
+.hc-chips::-webkit-scrollbar{display:none;}
+.chip{padding:3px 8px;border-radius:10px;font-family:‘Share Tech Mono’,monospace;font-size:9px;
+letter-spacing:1px;border:1px solid;flex-shrink:0;white-space:nowrap;}
+.chip-streak{color:var(–gold);border-color:rgba(255,204,68,0.3);background:rgba(255,204,68,0.08);}
+.chip-xp{color:var(–blue2);border-color:rgba(68,136,255,0.3);background:rgba(68,136,255,0.08);}
+.chip-done{color:var(–green);border-color:rgba(0,255,136,0.3);background:rgba(0,255,136,0.08);}
+.chip-m-red{color:var(–red);border-color:rgba(255,51,68,0.3);background:rgba(255,51,68,0.08);}
+.chip-m-gold{color:var(–gold);border-color:rgba(255,204,68,0.3);background:rgba(255,204,68,0.08);}
+.chip-m-green{color:var(–green);border-color:rgba(0,255,136,0.3);background:rgba(0,255,136,0.08);}
+.hc-scores{display:flex;gap:6px;}
+.score-item{flex:1;text-align:center;}
+.score-lbl{font-family:‘Share Tech Mono’,monospace;font-size:7px;color:var(–white3);letter-spacing:1px;}
+.score-val{font-family:‘Orbitron’,monospace;font-size:14px;font-weight:700;}
+
+/* TABS */
+#tabbar{display:flex;overflow-x:auto;border-bottom:1px solid var(–border);background:var(–surface);flex-shrink:0;}
+#tabbar::-webkit-scrollbar{display:none;}
+.tab{padding:8px 13px;white-space:nowrap;font-family:‘Share Tech Mono’,monospace;font-size:9px;
+letter-spacing:2px;color:var(–white3);background:transparent;border:none;cursor:pointer;
+border-bottom:2px solid transparent;transition:all 0.2s;flex-shrink:0;}
+.tab.active{color:var(–purple);border-bottom-color:var(–purple);}
+
+/* CONTENT */
+#content{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;}
+#content::-webkit-scrollbar{display:none;}
+.panel{padding:14px;padding-bottom:24px;}
+
+/* BOTTOM NAV */
+#bnav{display:flex;background:rgba(0,0,5,0.98);border-top:1px solid var(–border);
+flex-shrink:0;overflow-x:auto;position:relative;}
+#bnav::before{content:’’;position:absolute;top:0;left:0;right:0;height:1px;
+background:linear-gradient(90deg,transparent,var(–blue),var(–purple),transparent);opacity:0.5;}
+#bnav::-webkit-scrollbar{display:none;}
+.bnav-btn{flex:1;min-width:44px;padding:7px 2px 5px;display:flex;flex-direction:column;
+align-items:center;gap:2px;background:none;border:none;color:var(–white3);cursor:pointer;transition:all 0.2s;}
+.bnav-btn.active{color:var(–blue2);}
+.bicon{font-size:17px;}
+.blbl{font-family:‘Orbitron’,monospace;font-size:6px;letter-spacing:1px;}
+
+/* TOAST */
+#toast{position:fixed;top:60px;left:50%;transform:translateX(-50%) translateY(-8px);
+background:var(–surface2);border:1px solid var(–blue);border-radius:4px;
+padding:6px 16px;font-family:‘Orbitron’,monospace;font-size:9px;letter-spacing:2px;color:var(–blue2);
+box-shadow:0 0 20px rgba(68,136,255,0.3);z-index:9000;opacity:0;transition:all 0.3s;
+pointer-events:none;white-space:nowrap;}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+/* LEVEL UP */
+#lvlmodal{position:fixed;inset:0;background:rgba(0,0,5,0.95);z-index:8000;
+display:none;align-items:center;justify-content:center;}
+#lvlmodal.show{display:flex;animation:shake 0.5s ease;}
+@keyframes shake{0%,100%{transform:translate(0);}15%{transform:translate(-4px,3px);}30%{transform:translate(4px,-3px);}45%{transform:translate(-3px,2px);}60%{transform:translate(3px,-2px);}75%{transform:translate(-2px,2px);}}
+.lvl-box{background:var(–surface);border:1px solid var(–blue);border-radius:8px;
+padding:28px 22px;text-align:center;max-width:300px;width:88%;
+box-shadow:0 0 40px var(–blue),0 0 80px var(–purple);
+animation:lvlIn 0.4s ease;position:relative;overflow:hidden;}
+.lvl-box::before{content:’’;position:absolute;top:0;left:0;right:0;height:2px;
+background:linear-gradient(90deg,transparent,var(–blue),var(–purple),transparent);}
+@keyframes lvlIn{from{transform:scale(0.7);opacity:0;}to{transform:scale(1);opacity:1;}}
+.lvl-sys{font-family:‘Orbitron’,monospace;font-size:8px;letter-spacing:3px;color:var(–blue2);
+margin-bottom:6px;animation:blink 1.5s infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:0.3;}}
+.lvl-title{font-family:‘Orbitron’,monospace;font-size:20px;font-weight:900;color:var(–white);
+letter-spacing:4px;text-shadow:0 0 20px var(–blue);margin-bottom:4px;}
+.lvl-num{font-family:‘Orbitron’,monospace;font-size:56px;font-weight:900;color:var(–blue2);
+line-height:1;text-shadow:0 0 30px var(–blue);margin-bottom:10px;}
+.lvl-rank{font-family:‘Orbitron’,monospace;font-size:13px;color:var(–gold);letter-spacing:3px;margin-bottom:8px;}
+.lvl-msg{font-size:12px;color:var(–white2);line-height:1.6;margin-bottom:18px;}
+.lvl-btn{padding:9px 26px;background:rgba(68,136,255,0.12);border:1px solid var(–blue);
+border-radius:4px;color:var(–blue2);font-family:‘Orbitron’,monospace;font-size:9px;letter-spacing:3px;cursor:pointer;}
+
+/* ERROR */
+#errbar{position:fixed;bottom:0;left:0;right:0;background:var(–red);color:#fff;
+padding:7px 12px;font-family:‘Share Tech Mono’,monospace;font-size:10px;z-index:99999;display:none;}
+
+/* SHARED */
+.card{background:var(–surface);border:1px solid var(–border);border-radius:8px;
+padding:13px;margin-bottom:10px;position:relative;overflow:hidden;}
+.card::before{content:’’;position:absolute;top:0;left:0;right:0;height:1px;
+background:linear-gradient(90deg,transparent,var(–purple),transparent);opacity:0.3;}
+.sec-title{font-family:‘Orbitron’,monospace;font-size:9px;font-weight:700;color:var(–purple);
+letter-spacing:3px;margin-bottom:10px;padding-bottom:6px;
+border-bottom:1px solid rgba(112,0,255,0.15);display:flex;align-items:center;gap:6px;}
+.sec-title::before{content:‘◈’;color:var(–blue2);}
+.qgroup{margin-bottom:14px;}
+.qgroup-title{font-family:‘Share Tech Mono’,monospace;font-size:8px;color:var(–white3);
+letter-spacing:3px;margin-bottom:7px;padding-bottom:4px;border-bottom:1px solid rgba(255,255,255,0.04);}
+.qitem{display:flex;align-items:flex-start;gap:10px;padding:9px 11px;border-radius:7px;
+margin-bottom:5px;background:rgba(0,0,0,0.2);border:1px solid var(–border);cursor:pointer;transition:all 0.15s;}
+.qitem.done{background:rgba(0,255,136,0.03);border-color:rgba(0,255,136,0.15);}
+.qitem.crit{border-left:3px solid var(–red);}
+.qcheck{width:20px;height:20px;border-radius:4px;flex-shrink:0;border:2px solid var(–border);
+display:flex;align-items:center;justify-content:center;transition:all 0.2s;margin-top:1px;font-size:11px;font-weight:900;color:#000;}
+.qitem.done .qcheck{background:var(–green);border-color:var(–green);}
+.qname{font-size:13px;font-weight:600;color:var(–white);line-height:1.4;}
+.qitem.done .qname{color:var(–white3);text-decoration:line-through;}
+.qxp{font-family:‘Share Tech Mono’,monospace;font-size:8px;color:var(–purple2);margin-top:2px;}
+.qcrit{font-family:‘Share Tech Mono’,monospace;font-size:7px;color:var(–red);letter-spacing:1px;margin-top:1px;}
+
+.btn{padding:9px 18px;border-radius:7px;border:none;cursor:pointer;
+font-family:‘Orbitron’,monospace;font-size:10px;font-weight:700;letter-spacing:2px;transition:all 0.2s;}
+.btn-primary{background:linear-gradient(135deg,var(–purple),var(–blue));color:var(–white);
+box-shadow:0 4px 18px rgba(112,0,255,0.25);}
+.btn-primary:active{transform:scale(0.97);}
+.btn-ghost{background:transparent;color:var(–purple);border:1px solid var(–purple);}
+.btn-green{background:rgba(0,255,136,0.08);color:var(–green);border:1px solid rgba(0,255,136,0.25);font-family:‘Share Tech Mono’,monospace;font-size:10px;}
+.btn-gold{background:rgba(255,204,68,0.08);color:var(–gold);border:1px solid rgba(255,204,68,0.25);font-family:‘Share Tech Mono’,monospace;font-size:10px;}
+.btn-sm{padding:6px 12px;font-size:8px;}
+
+input,textarea,select{background:rgba(0,0,0,0.4);border:1px solid var(–border);color:var(–white);
+border-radius:6px;padding:9px 11px;font-family:‘Rajdhani’,sans-serif;font-size:14px;
+width:100%;outline:none;transition:border-color 0.2s;}
+input:focus,textarea:focus,select:focus{border-color:var(–purple);}
+textarea{resize:none;min-height:80px;}
+select option{background:var(–surface);}
+label{display:block;font-family:‘Share Tech Mono’,monospace;font-size:8px;color:var(–white3);letter-spacing:2px;margin-bottom:5px;}
+.frow{margin-bottom:9px;}
+.frow2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:9px;}
+
+.pbar-wrap{height:7px;background:rgba(0,0,0,0.4);border-radius:4px;overflow:hidden;}
+.pbar{height:100%;border-radius:4px;transition:width 0.4s;}
+.pb-purple{background:linear-gradient(90deg,var(–purple),var(–blue));}
+.pb-green{background:linear-gradient(90deg,#00aa55,var(–green));}
+.pb-gold{background:linear-gradient(90deg,#aa8800,var(–gold));}
+.pb-pink{background:linear-gradient(90deg,#aa0044,var(–pink));}
+
+.rate-btns{display:flex;gap:5px;flex-wrap:wrap;}
+.rate-btn{padding:7px 10px;border-radius:5px;border:1px solid var(–border);
+background:rgba(0,0,0,0.3);color:var(–white3);cursor:pointer;
+font-family:‘Orbitron’,monospace;font-size:11px;font-weight:700;transition:all 0.2s;min-width:36px;text-align:center;}
+.rate-btn.sel{background:var(–purple);border-color:var(–purple);color:var(–white);box-shadow:0 0 12px rgba(112,0,255,0.4);}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:7px;}
+.scard{padding:11px;background:rgba(0,0,0,0.3);border:1px solid var(–border);border-radius:7px;text-align:center;}
+.scard-lbl{font-family:‘Share Tech Mono’,monospace;font-size:7px;color:var(–white3);letter-spacing:1px;margin-bottom:3px;}
+.scard-val{font-family:‘Orbitron’,monospace;font-size:19px;font-weight:700;color:var(–white);}
+.scard-sub{font-size:10px;color:var(–white3);margin-top:2px;}
+
+.alert-card{padding:11px 13px;border-radius:7px;margin-bottom:10px;border-left:3px solid;}
+.ac-crit{background:rgba(255,51,68,0.07);border-color:var(–red);}
+.ac-warn{background:rgba(255,204,68,0.06);border-color:var(–gold);}
+.ac-good{background:rgba(0,255,136,0.05);border-color:var(–green);}
+.ac-info{background:rgba(112,0,255,0.06);border-color:var(–purple);}
+.alert-lbl{font-family:‘Share Tech Mono’,monospace;font-size:8px;letter-spacing:2px;margin-bottom:3px;}
+.alert-txt{font-size:13px;line-height:1.5;}
+
+.boys-prompt{background:linear-gradient(135deg,rgba(112,0,255,0.08),rgba(68,136,255,0.06));
+border:1px solid rgba(112,0,255,0.25);border-radius:9px;padding:15px;margin-bottom:14px;text-align:center;}
+.bp-text{font-size:15px;font-weight:600;color:var(–white);line-height:1.5;}
+.bp-names{font-family:‘Orbitron’,monospace;font-size:9px;color:var(–gold);letter-spacing:3px;margin-top:7px;}
+
+.cdot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:5px;flex-shrink:0;}
+.cdot-g{background:var(–green);box-shadow:0 0 6px var(–green);}
+.cdot-r{background:var(–red);box-shadow:0 0 6px var(–red);}
+
+.milestone-item{display:flex;align-items:center;gap:9px;padding:9px 11px;border-radius:7px;
+margin-bottom:5px;background:rgba(0,0,0,0.2);border:1px solid var(–border);cursor:pointer;transition:all 0.2s;}
+.milestone-item.done{background:rgba(255,204,68,0.04);border-color:rgba(255,204,68,0.2);}
+.mcheck{width:20px;height:20px;border-radius:50%;border:2px solid var(–border);
+flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;color:#000;}
+.milestone-item.done .mcheck{background:var(–gold);border-color:var(–gold);}
+.mlbl{flex:1;font-size:13px;color:var(–white);}
+.milestone-item.done .mlbl{color:var(–white3);text-decoration:line-through;}
+.mxp{font-family:‘Share Tech Mono’,monospace;font-size:8px;color:var(–gold);}
+
+.law-card{background:rgba(0,0,0,0.25);border:1px solid rgba(112,0,255,0.12);
+border-radius:7px;padding:12px;margin-bottom:7px;}
+.law-num{font-family:‘Orbitron’,monospace;font-size:9px;color:var(–blue2);letter-spacing:2px;margin-bottom:3px;}
+.law-title{font-family:‘Orbitron’,monospace;font-size:13px;font-weight:700;color:var(–white);margin-bottom:5px;}
+.law-desc{font-size:12px;color:var(–white2);line-height:1.5;}
+
+.aff-text{font-size:16px;font-weight:600;color:var(–white);line-height:1.5;text-align:center;
+padding:16px;background:linear-gradient(135deg,rgba(112,0,255,0.07),rgba(68,136,255,0.07));
+border:1px solid rgba(112,0,255,0.18);border-radius:9px;margin-bottom:9px;}
+
+.j-prompt{font-size:12px;color:var(–white3);font-style:italic;margin-bottom:8px;
+padding:8px;background:rgba(0,0,0,0.2);border-radius:5px;border-left:2px solid var(–purple);line-height:1.5;}
+.j-entry{padding:9px;background:rgba(0,0,0,0.2);border-radius:5px;margin-bottom:5px;
+border-left:2px solid rgba(112,0,255,0.3);}
+.j-entry-date{font-family:‘Share Tech Mono’,monospace;font-size:8px;color:var(–white3);margin-bottom:3px;}
+.j-entry-txt{font-size:12px;color:var(–white2);line-height:1.4;}
+
+.rev-card{background:linear-gradient(135deg,rgba(0,255,136,0.04),transparent);
+border:1px solid rgba(0,255,136,0.12);border-radius:9px;padding:13px;margin-bottom:10px;}
+.rev-big{font-family:‘Orbitron’,monospace;font-size:30px;font-weight:900;color:var(–green);margin:3px 0;}
+.split-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin-top:9px;}
+.split-box{padding:8px;border-radius:5px;text-align:center;background:rgba(0,0,0,0.3);border:1px solid var(–border);}
+.split-lbl{font-family:‘Share Tech Mono’,monospace;font-size:7px;color:var(–white3);letter-spacing:1px;}
+.split-val{font-family:‘Orbitron’,monospace;font-size:13px;font-weight:700;color:var(–green);}
+
+.income-item{display:flex;justify-content:space-between;align-items:center;
+padding:7px 9px;border-radius:5px;margin-bottom:4px;background:rgba(0,0,0,0.2);border:1px solid var(–border);}
+.inc-src{font-size:12px;color:var(–white2);}
+.inc-date{font-family:‘Share Tech Mono’,monospace;font-size:8px;color:var(–white3);}
+.inc-amt{font-family:‘Orbitron’,monospace;font-size:12px;color:var(–green);font-weight:700;}
+
+.rm-item{padding:9px 11px;border-radius:7px;margin-bottom:5px;
+background:rgba(0,0,0,0.2);border:1px solid var(–border);transition:all 0.2s;}
+.rm-item.reached{border-color:rgba(0,255,136,0.25);background:rgba(0,255,136,0.03);}
+.rm-lbl{font-size:13px;color:var(–white);}
+.rm-item.reached .rm-lbl{color:var(–white3);}
+.rm-bar-wrap{height:3px;background:rgba(0,0,0,0.4);border-radius:2px;margin-top:5px;overflow:hidden;}
+.rm-bar{height:100%;border-radius:2px;background:linear-gradient(90deg,var(–purple),var(–green));}
+
+.pipeline-item{padding:9px 11px;border-radius:7px;margin-bottom:5px;
+background:rgba(0,0,0,0.2);border:1px solid var(–border);}
+.pl-name{font-size:14px;color:var(–white);font-weight:600;}
+.pl-meta{font-family:‘Share Tech Mono’,monospace;font-size:8px;color:var(–white3);margin-top:2px;}
+.pl-status{display:inline-block;padding:2px 7px;border-radius:8px;
+font-family:‘Share Tech Mono’,monospace;font-size:7px;letter-spacing:1px;margin-top:4px;}
+.ps-cold{background:rgba(100,100,100,0.2);color:#888;border:1px solid #444;}
+.ps-warm{background:rgba(255,204,68,0.12);color:var(–gold);border:1px solid rgba(255,204,68,0.3);}
+.ps-interested{background:rgba(0,255,136,0.08);color:var(–green);border:1px solid rgba(0,255,136,0.25);}
+.ps-signed{background:rgba(112,0,255,0.12);color:var(–purple);border:1px solid var(–purple);}
+
+.tag-signed{background:rgba(0,255,136,0.08);color:var(–green);border:1px solid rgba(0,255,136,0.25);
+font-family:‘Share Tech Mono’,monospace;font-size:8px;padding:2px 7px;border-radius:8px;letter-spacing:1px;}
+.tag-pending{background:rgba(255,204,68,0.08);color:var(–gold);border:1px solid rgba(255,204,68,0.25);
+font-family:‘Share Tech Mono’,monospace;font-size:8px;padding:2px 7px;border-radius:8px;letter-spacing:1px;}
+
+.creator-toggle{display:flex;gap:7px;margin-bottom:11px;}
+.ctbtn{flex:1;padding:8px;border-radius:5px;border:1px solid var(–border);
+background:rgba(0,0,0,0.3);color:var(–white3);cursor:pointer;
+font-family:‘Orbitron’,monospace;font-size:9px;font-weight:700;letter-spacing:1px;transition:all 0.2s;text-align:center;}
+.ctbtn.active{background:rgba(112,0,255,0.12);border-color:var(–purple);color:var(–purple);}
+
+.note-item{padding:7px 9px;border-radius:5px;margin-bottom:4px;
+background:rgba(0,0,0,0.2);font-size:12px;color:var(–white2);}
+.note-win{border-left:2px solid var(–green);}
+.note-focus{border-left:2px solid var(–gold);}
+.note-action{border-left:2px solid var(–blue2);}
+
+.sch-item{display:flex;justify-content:space-between;padding:7px 9px;
+border-radius:5px;margin-bottom:4px;background:rgba(0,0,0,0.2);border-left:2px solid var(–purple);}
+.sch-time{font-family:‘Share Tech Mono’,monospace;font-size:8px;color:var(–white3);}
+.sch-desc{font-size:12px;color:var(–white);}
+
+.bond-banner{background:linear-gradient(135deg,rgba(255,40,120,0.06),rgba(112,0,255,0.06));
+border:1px solid rgba(255,40,120,0.18);border-radius:8px;padding:13px;margin-bottom:10px;text-align:center;}
+.bb-title{font-family:‘Orbitron’,monospace;font-size:13px;font-weight:700;color:var(–white);}
+.bb-sub{font-family:‘Share Tech Mono’,monospace;font-size:8px;color:var(–pink);letter-spacing:2px;margin-top:3px;}
+
+.domain-assess{margin-bottom:10px;}
+.domain-lbl{font-size:13px;color:var(–white2);margin-bottom:5px;}
+.domain-btns{display:flex;gap:4px;overflow-x:auto;}
+.domain-btns::-webkit-scrollbar{display:none;}
+.drate-btn{min-width:30px;padding:5px;border-radius:3px;border:1px solid var(–border);
+background:rgba(0,0,0,0.3);color:var(–white3);cursor:pointer;
+font-family:‘Orbitron’,monospace;font-size:9px;transition:all 0.2s;text-align:center;flex-shrink:0;}
+.drate-btn.sel{background:var(–purple);border-color:var(–purple);color:var(–white);}
+
+.inv-out{background:rgba(0,0,0,0.5);border:1px solid var(–border);
+border-radius:7px;padding:14px;font-family:‘Share Tech Mono’,monospace;font-size:10px;
+line-height:2;color:var(–white2);margin-top:9px;}
+
+.counter-big{font-family:‘Orbitron’,monospace;font-size:52px;font-weight:900;
+color:var(–pink);text-align:center;text-shadow:0 0 20px rgba(255,40,120,0.4);line-height:1;margin:6px 0;}
+.counter-btns{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin:7px 0;}
+.cbtn{padding:10px 17px;border-radius:7px;background:rgba(255,40,120,0.08);
+border:1px solid rgba(255,40,120,0.25);color:var(–pink);cursor:pointer;
+font-family:‘Orbitron’,monospace;font-size:13px;font-weight:700;transition:all 0.2s;}
+.cbtn:active{transform:scale(0.95);}
+.creset{padding:7px 14px;border-radius:5px;background:rgba(255,51,68,0.08);
+border:1px solid rgba(255,51,68,0.18);color:var(–red);cursor:pointer;
+font-family:‘Share Tech Mono’,monospace;font-size:9px;}
+
+.boys-letter{background:rgba(255,204,68,0.02);border:1px solid rgba(255,204,68,0.1);
+border-radius:7px;padding:11px;margin-top:7px;font-size:13px;color:var(–white2);line-height:1.6;}
+.bl-date{font-family:‘Share Tech Mono’,monospace;font-size:8px;color:var(–gold);margin-bottom:5px;}
+
+.ivy-saved{font-family:‘Orbitron’,monospace;font-size:28px;font-weight:900;color:var(–green);}
+.ivy-goal{font-family:‘Orbitron’,monospace;font-size:13px;color:var(–white3);}
+.dad-fund{font-family:‘Orbitron’,monospace;font-size:28px;font-weight:900;color:var(–gold);}
+
+.pd-item{padding:7px 11px;border-bottom:1px solid rgba(255,255,255,0.03);font-size:13px;color:var(–white2);}
+.pd-item:last-child{border-bottom:none;}
+.pd-num{font-family:‘Share Tech Mono’,monospace;font-size:8px;color:var(–blue2);margin-right:7px;}
+
+.mom-bar{height:10px;background:rgba(0,0,0,0.4);border-radius:5px;overflow:hidden;margin-top:6px;}
+.mom-fill{height:100%;border-radius:5px;transition:width 0.4s;}
+</style>
+
+</head>
+<body>
+<div class="bg-void"></div>
+<div class="bg-grid"></div>
+<div class="bg-scan"></div>
+<div id="errbar"></div>
+<div id="toast"></div>
+
+<!-- LEVEL UP MODAL -->
+
+<div id="lvlmodal">
+  <div class="lvl-box">
+    <div class="lvl-sys">[ SYSTEM NOTIFICATION ]</div>
+    <div class="lvl-title">LEVEL UP</div>
+    <div class="lvl-num" id="lu-num">7</div>
+    <div class="lvl-rank" id="lu-rank">A-RANK</div>
+    <div class="lvl-msg" id="lu-msg"></div>
+    <button class="lvl-btn" onclick="closeLvl()">[ ACCEPT ]</button>
+  </div>
+</div>
+
+<!-- LOADER -->
+
+<div id="loader">
+  <div class="gate">
+    <div class="gate-ring"></div><div class="gate-ring"></div>
+    <div class="gate-ring"></div><div class="gate-ring"></div>
+    <div class="gate-orbit"><div class="gate-dot"></div></div>
+    <div class="gate-core"></div>
+  </div>
+  <div class="l-sys">[ SYSTEM ONLINE ]</div>
+  <div class="l-title">SOVEREIGN</div>
+  <div class="l-hunter">HUNTER: KING TATE</div>
+  <div class="l-notice">
+    <div class="l-notice-title">◈ SYSTEM NOTICE</div>
+    <div class="l-notice-body">A new daily quest has arrived.<br>The gate is open.<br>Amour and Sire are watching.</div>
+  </div>
+  <div class="l-quote" id="l-quote"></div>
+  <div class="l-bar"><div class="l-bar-fill"></div></div>
+</div>
+
+<!-- APP -->
+
+<div id="app">
+  <div id="hcard">
+    <div class="hc-top">
+      <div>
+        <div class="hc-name">KING TATE</div>
+        <div class="hc-class">◈ SOVEREIGN HUNTER · BUILDER · FATHER</div>
+      </div>
+      <div style="text-align:right">
+        <div class="hc-lvl-lbl">LEVEL</div>
+        <div class="hc-lvl" id="hc-lvl">6</div>
+        <div id="hc-rank" class="rank-badge rank-A">A-RANK</div>
+      </div>
+    </div>
+    <div class="hc-div"></div>
+    <div class="hc-stats" id="hc-stats"></div>
+    <div class="xp-labels"><span>EXPERIENCE POINTS</span><span id="hc-xp-lbl">0 / 200 XP</span></div>
+    <div class="xp-track"><div class="xp-fill" id="hc-xp-bar" style="width:0%"></div></div>
+    <div class="hc-chips" id="hc-chips"></div>
+    <div class="hc-scores" id="hc-scores"></div>
+  </div>
+  <div id="tabbar"></div>
+  <div id="content"></div>
+  <div id="bnav"></div>
+</div>
+
+<script>
+window.onerror = function(msg,src,line){
+  const b=document.getElementById('errbar');
+  if(b){b.style.display='block';b.textContent='ERR: '+msg+' (L'+line+')';}
+  return false;
+};
+
+// ── AUDIO ──────────────────────────────────────────────────────────────────
+let _ac=null;
+function getAC(){if(!_ac)try{_ac=new(window.AudioContext||window.webkitAudioContext)();}catch(e){}return _ac;}
+function tone(f,d,v=0.12,delay=0){try{const c=getAC();if(!c)return;const o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=f;o.type='sine';g.gain.setValueAtTime(0,c.currentTime+delay);g.gain.linearRampToValueAtTime(v,c.currentTime+delay+0.01);g.gain.exponentialRampToValueAtTime(0.001,c.currentTime+delay+d);o.start(c.currentTime+delay);o.stop(c.currentTime+delay+d+0.05);}catch(e){}}
+const sDone  = ()=>{tone(440,0.1);tone(550,0.1,0.12,0.1);tone(660,0.15,0.1,0.2);};
+const sUndo  = ()=>{tone(440,0.1);tone(330,0.12,0.08,0.1);};
+const sLevel = ()=>{[330,440,550,660].forEach((f,i)=>tone(f,0.2,0.1,i*0.15));};
+const sAwake = ()=>{tone(220,0.5,0.05);tone(440,0.4,0.06,0.4);tone(880,0.3,0.07,0.9);};
+
+// ── DATA ───────────────────────────────────────────────────────────────────
+const TABS=[
+  {id:'briefing',label:'BRIEFING',icon:'📋'},
+  {id:'hunt',label:'THE HUNT',icon:'🎯'},
+  {id:'empire',label:'EMPIRE',icon:'👑'},
+  {id:'body',label:'BODY',icon:'⚡'},
+  {id:'mind',label:'MIND',icon:'🧠'},
+  {id:'legacy',label:'LEGACY',icon:'🏛'},
+  {id:'bond',label:'BOND',icon:'🤝'},
+  {id:'vault',label:'VAULT',icon:'💰'},
+  {id:'code',label:'THE CODE',icon:'⚖'},
+  {id:'journal',label:'JOURNAL',icon:'📓'},
+  {id:'sovereign',label:'SOVEREIGN',icon:'♾'}
+];
+
+const BOYS_PROMPTS=[
+  "Amour will ask you one day: what did you do when it was hard? What will you tell him?",
+  "Sire is watching you right now. What is he seeing?",
+  "The version of you Amour and Sire will brag about — what does he do today?",
+  "Everything you build is going to them. Does today reflect that?",
+  "They cannot speak for themselves yet. You speak for them through your actions.",
+  "One day they will be men. What are you teaching them right now?",
+  "You said your sons come first. Law II. Is that true today?"
+];
+
+const DAILY_QUOTES=[
+  "Arise. The shadow monarch does not sleep in.",
+  "Amour and Sire are watching. Build worthy of their eyes.",
+  "Law X: Show up especially when it is hard.",
+  "$2,000 is where you start. Not where you stay.",
+  "The impossible is what people called it before you did it.",
+  "Your father's retirement is funded by your consistency today.",
+  "Hailey is showing up. So are you. Keep going."
+];
+
+const AFFIRMATIONS=[
+  "I am King Tate. I build empires for Amour and Sire and nothing will stop me.",
+  "I am the system. Discipline is my superpower and I use it every single day.",
+  "Every dollar I earn moves Amour and Sire closer to the life they deserve.",
+  "I show up especially when it is hard. That is the only separator.",
+  "Amour and Sire will never wonder if their father tried. He showed up every day.",
+  "I am generational, not just personal. The Tate name means something.",
+  "The impossible is temporary. My will is permanent. I do not quit.",
+  "I protect my peace. Drama is a luxury I cannot afford. I remove it.",
+  "I am cash flow first. I build first. I execute first. I am sovereign.",
+  "My father's retirement is being funded by my discipline today.",
+  "I am A-Rank and climbing. The Shadow Monarch is not a question of if — only when.",
+  "Hailey is showing up. So am I. We are building something worth having."
+];
+
+const JOURNAL_PROMPTS=[
+  "What would the Shadow Monarch version of you do today that you are avoiding?",
+  "If Amour and Sire could see every decision you made this week what would they think?",
+  "What is the one thing you keep postponing that would change everything?",
+  "Where is the shadow winning right now? Name it specifically.",
+  "Describe the day you move into Ivy Green. Every detail. Make it real.",
+  "What would retiring your father look like? First thing you do?",
+  "What is the version of you in 3 years telling today's you?",
+  "Law II says your sons come first. How did that show up in your actions today?",
+  "What are you tolerating right now that you should not be?",
+  "You are INTJ. You see the system. What is broken in yours right now?",
+  "What does financial freedom feel like on a Tuesday morning? Describe it.",
+  "If you could send Amour and Sire a letter from this exact moment what would it say?"
+];
+
+const LAWS=[
+  {num:"I",   title:"Zero Excuses",            desc:"You either did it or you did not. The reason does not matter to the result. Own every outcome."},
+  {num:"II",  title:"Sons First",               desc:"Amour and Sire come before everything. Every major decision runs through this filter first."},
+  {num:"III", title:"Phone Down During Work",   desc:"Deep work is sacred. The phone stays away during execution windows. Distraction is the enemy of empire."},
+  {num:"IV",  title:"Respond with Control",     desc:"Emotion is information. Reaction is chaos. You are INTJ — process first, respond second, always."},
+  {num:"V",   title:"Build Every Day",          desc:"Something must be built every single day. A post. A system. A skill. Non-negotiable."},
+  {num:"VI",  title:"Protect Your Peace",       desc:"Drama is a tax you cannot afford. Remove what drains. Guard your frequency at all costs."},
+  {num:"VII", title:"Money Moves in Systems",   desc:"60/30/10. Track everything. Allocate before you spend. The system builds wealth, not willpower."},
+  {num:"VIII",title:"Water Before Phone",       desc:"The first input of the day shapes everything after it. Hydrate. Breathe. Intend. Then engage."},
+  {num:"IX",  title:"Never Stop Recruiting",    desc:"The pipeline is always open. One creator today could be $3K/month in 90 days."},
+  {num:"X",   title:"Show Up When It Is Hard",  desc:"Anyone can execute when it is easy. The separator is the man who shows up especially when it is hard."}
+];
+
+const PROJECT_DIRECT=[
+  "Payment before content. Always.",
+  "No free content. Ever.",
+  "Qualify fast — 3 seconds per lead.",
+  "Always leave a door open.",
+  "Upsell every buyer.",
+  "Track every client.",
+  "Direct only — no platform cut.",
+  "Post before you pitch.",
+  "Three posts daily minimum.",
+  "Sunday is content and strategy day."
+];
+
+const HUNT_QUESTS=[
+  {id:'hq1', group:'Revenue Ops',       name:'Post for India on X or IG before 1PM',         xp:15,cat:'hunt'},
+  {id:'hq2', group:'Revenue Ops',       name:'Post for Jada on X or IG before 1PM',          xp:15,cat:'hunt'},
+  {id:'hq3', group:'Revenue Ops',       name:'Check analytics both accounts 10 min',          xp:10,cat:'hunt'},
+  {id:'hq4', group:'Revenue Ops',       name:'1 hour locked-in operator work',                xp:20,cat:'hunt'},
+  {id:'hq5', group:'Outreach Machine',  name:'10 DMs before noon',                            xp:10,cat:'hunt'},
+  {id:'hq6', group:'Outreach Machine',  name:'10 DMs noon-5PM',                               xp:10,cat:'hunt'},
+  {id:'hq7', group:'Outreach Machine',  name:'10 DMs after 7PM',                              xp:10,cat:'hunt'},
+  {id:'hq8', group:'Outreach Machine',  name:'Follow up every warm lead from last 48 hours',  xp:15,cat:'hunt'},
+  {id:'hq9', group:'Growth Engine',     name:'Content strategy session 20 min',               xp:12,cat:'hunt'},
+  {id:'hq10',group:'Growth Engine',     name:'Study 1 successful creator today',              xp:10,cat:'hunt'},
+  {id:'hq11',group:'Growth Engine',     name:'Log all income in VAULT',                       xp:8, cat:'hunt'},
+  {id:'hq12',group:'Growth Engine',     name:'Update lead status',                            xp:8, cat:'hunt'},
+  {id:'hq13',group:'Operator Standards',name:'Phone away during deep work — Law III',         xp:15,cat:'hunt'},
+  {id:'hq14',group:'Operator Standards',name:'Plan tomorrow top 3 tonight',                  xp:10,cat:'hunt'},
+  {id:'hq15',group:'Operator Standards',name:'Reply to all business DMs within 2 hours',     xp:12,cat:'hunt'},
+  {id:'hq16',group:'Operator Standards',name:'No excuses — if scheduled it happened',         xp:15,cat:'hunt'}
+];
+
+const BODY_QUESTS=[
+  {id:'bq1', group:'Training',     name:'Physical training any form',              xp:20,cat:'body'},
+  {id:'bq2', group:'Training',     name:'Stretch or mobility 10 min',              xp:10,cat:'body'},
+  {id:'bq3', group:'Training',     name:'Walk outside 20 min',                     xp:10,cat:'body'},
+  {id:'bq4', group:'Training',     name:'Zero junk food today',                    xp:15,cat:'body'},
+  {id:'bq5', group:'Fuel',         name:'3 real meals',                            xp:10,cat:'body'},
+  {id:'bq6', group:'Fuel',         name:'8 plus glasses of water',                 xp:10,cat:'body'},
+  {id:'bq7', group:'Fuel',         name:'In bed by midnight',                      xp:10,cat:'body'},
+  {id:'bq8', group:'Fuel',         name:'No alcohol',                              xp:10,cat:'body'},
+  {id:'bq9', group:'Daily Ritual', name:'Water before phone — Law VIII',           xp:10,cat:'body'},
+  {id:'bq10',group:'Daily Ritual', name:'Shower',                                  xp:5, cat:'body'},
+  {id:'bq11',group:'Daily Ritual', name:'Groomed — look like who you are becoming',xp:8, cat:'body'},
+  {id:'bq12',group:'Daily Ritual', name:'Intentional outfit',                      xp:5, cat:'body'}
+];
+
+const MIND_QUESTS=[
+  {id:'mq1', group:'Clarity',    name:'5 min morning intention no phone first',          xp:12,cat:'mind'},
+  {id:'mq2', group:'Clarity',    name:'Zero doom-scrolling before noon',                 xp:15,cat:'mind'},
+  {id:'mq3', group:'Clarity',    name:'1 hour deep focus block',                         xp:15,cat:'mind'},
+  {id:'mq4', group:'Clarity',    name:'Journal entry completed',                         xp:10,cat:'mind'},
+  {id:'mq5', group:'Knowledge',  name:'Read or listen 20 min',                           xp:12,cat:'mind'},
+  {id:'mq6', group:'Knowledge',  name:'Learned 1 business or money thing',               xp:12,cat:'mind'},
+  {id:'mq7', group:'Knowledge',  name:'Studied 1 high performer',                        xp:10,cat:'mind'},
+  {id:'mq8', group:'Protection', name:'Zero victim mindset',                             xp:15,cat:'mind'},
+  {id:'mq9', group:'Protection', name:'Responded to stress with control — Law IV',       xp:15,cat:'mind'},
+  {id:'mq10',group:'Protection', name:'Protected my energy removed what drains me',      xp:12,cat:'mind'},
+  {id:'mq11',group:'Evening',    name:'Named 3 genuine gratitudes',                      xp:8, cat:'mind'},
+  {id:'mq12',group:'Evening',    name:'Reviewed what I actually accomplished',            xp:10,cat:'mind'},
+  {id:'mq13',group:'Evening',    name:'Phone down 30 min before sleep',                  xp:8, cat:'mind'}
+];
+
+const LEGACY_QUESTS=[
+  {id:'lq1', group:'Fatherhood',   name:'Present 1-on-1 with Amour 15 plus min phone away', xp:20,cat:'legacy'},
+  {id:'lq2', group:'Fatherhood',   name:'Present 1-on-1 with Sire 15 plus min',             xp:20,cat:'legacy'},
+  {id:'lq3', group:'Fatherhood',   name:'Read or told a story to the boys',                 xp:12,cat:'legacy'},
+  {id:'lq4', group:'Fatherhood',   name:'Spoke with intention and positivity to my sons',   xp:15,cat:'legacy'},
+  {id:'lq5', group:'Fatherhood',   name:'Zero raised voice around my children',             xp:15,cat:'legacy'},
+  {id:'lq6', group:'Home Base',    name:'Boys bathed and clean',                            xp:10,cat:'legacy'},
+  {id:'lq7', group:'Home Base',    name:'Boys fed proper meals',                            xp:10,cat:'legacy'},
+  {id:'lq8', group:'Home Base',    name:'Living space organized',                           xp:8, cat:'legacy'},
+  {id:'lq9', group:'Home Base',    name:'Boys bedtime routine completed',                   xp:12,cat:'legacy'},
+  {id:'lq10', group:'Generational', name:'Added to Ivy Green fund any amount',              xp:20,cat:'legacy'},
+  {id:'lq11',group:'Generational', name:'Made a decision Amour and Sire will be proud of',  xp:15,cat:'legacy'},
+  {id:'lq12',group:'Generational', name:'One concrete action toward freedom',               xp:15,cat:'legacy'},
+  {id:'lq13',group:'Legal',        name:'NJ Legal Services custody filing for Amour and Sire',xp:60,cat:'legacy',critical:true}
+];
+
+const BOND_QUESTS=[
+  {id:'bonq1', group:'Daily Connection',name:'Morning check-in with Hailey — 2 min present',  xp:10,cat:'bond'},
+  {id:'bonq2', group:'Daily Connection',name:'One unprompted genuine moment today',            xp:12,cat:'bond'},
+  {id:'bonq3', group:'Daily Connection',name:'No grievances in front of Amour and Sire',      xp:15,cat:'bond'},
+  {id:'bonq4', group:'Daily Connection',name:'Evening check-in — one win one need',            xp:10,cat:'bond'},
+  {id:'bonq5', group:'Daily Connection',name:'No unresolved tension at bedtime',               xp:12,cat:'bond'},
+  {id:'bonq6', group:'Partnership',     name:'Paused before reacting — Law IV',               xp:15,cat:'bond'},
+  {id:'bonq7', group:'Partnership',     name:'1 hour phone-free together',                    xp:12,cat:'bond'},
+  {id:'bonq8', group:'Partnership',     name:'Let her speak fully without interrupting',      xp:12,cat:'bond'},
+  {id:'bonq9', group:'Partnership',     name:'Zero arguments in front of the boys',           xp:15,cat:'bond'},
+  {id:'bonq10',group:'Building',        name:'Talked about the future calm and aligned',      xp:15,cat:'bond'},
+  {id:'bonq11',group:'Building',        name:'Acknowledged something she did right today',    xp:10,cat:'bond'},
+  {id:'bonq12',group:'Building',        name:'Did something intentional together',            xp:12,cat:'bond'}
+];
+
+const CODE_QUESTS=[
+  {id:'cq1',group:'Daily Code Check',name:'I made zero excuses today — Law I',              xp:10,cat:'mind'},
+  {id:'cq2',group:'Daily Code Check',name:'I showed up fully for Amour and Sire — Law II', xp:10,cat:'legacy'},
+  {id:'cq3',group:'Daily Code Check',name:'I controlled my emotions under pressure',        xp:10,cat:'mind'},
+  {id:'cq4',group:'Daily Code Check',name:'I acted like the man I am becoming',             xp:10,cat:'mind'},
+  {id:'cq5',group:'Daily Code Check',name:'I protected my peace — Law VI',                 xp:10,cat:'mind'},
+  {id:'cq6',group:'Daily Code Check',name:'I built something today — Law X',               xp:10,cat:'hunt'}
+];
+
+const FREEDOM_MILESTONES=[
+  {id:'fm1',label:'Move into Ivy Green Hackensack NJ'},
+  {id:'fm2',label:'File Veldt LLC njportal.com'},
+  {id:'fm3',label:'Open Veldt business bank account'},
+  {id:'fm4',label:'NJ Legal Services custody filing completed'},
+  {id:'fm5',label:'Third creator signed'},
+  {id:'fm6',label:'First $10K month'},
+  {id:'fm7',label:'Clear personal debt'},
+  {id:'fm8',label:'First international trip with Amour and Sire'},
+  {id:'fm9',label:'Dad retirement fund started'},
+  {id:'fm10',label:'$100K saved or invested'}
+];
+
+const REVENUE_MILESTONES=[
+  {label:'First $1K month',             target:1000},
+  {label:'Ivy Green deposit saved $4K', target:4000},
+  {label:'First $5K month',             target:5000},
+  {label:'First $10K month',            target:10000},
+  {label:'First $15K month — Freedom',  target:15000},
+  {label:'First $20K month',            target:20000},
+  {label:'Retire Dad $100K',            target:100000},
+  {label:'$200K plus year — The Vision',target:200000}
+];
+
+const RANK_LEVELS=[
+  {min:1, max:4,  label:'E-RANK',        cls:'rank-E'},
+  {min:5, max:9,  label:'D-RANK',        cls:'rank-D'},
+  {min:10,max:14, label:'C-RANK',        cls:'rank-C'},
+  {min:15,max:19, label:'B-RANK',        cls:'rank-B'},
+  {min:20,max:29, label:'A-RANK',        cls:'rank-A'},
+  {min:30,max:49, label:'S-RANK',        cls:'rank-S'},
+  {min:50,max:74, label:'NATIONAL',      cls:'rank-NL'},
+  {min:75,max:999,label:'SHADOW MONARCH',cls:'rank-SM'}
+];
+
+const ALL_QUESTS=[...HUNT_QUESTS,...BODY_QUESTS,...MIND_QUESTS,...LEGACY_QUESTS,...BOND_QUESTS,...CODE_QUESTS];
+
+const LU_MSGS=[
+  "The gate opens wider. Keep climbing.",
+  "You are no longer who you were yesterday.",
+  "Your sons will inherit this standard.",
+  "The gap between you and ordinary is widening.",
+  "Sovereign. This is what it looks like.",
+  "The shadow grows stronger.",
+  "Father. Builder. Hunter. Ascending."
+];
+
+// ── STATE ──────────────────────────────────────────────────────────────────
+const DEF={
+  completed:{},completedDate:{},bonusXP:95,bonusTodayXP:0,
+  streak:2,lastActiveDate:'',dmCount:0,hijackIndia:0,hijackJada:0,
+  energy:0,p1:'',p2:'',p3:'',dailyRating:0,weeklyRatings:{},
+  revenue:{india:2000,jada:0},contractIndia:true,contractJada:true,
+  lastPostIndia:'',lastPostJada:'',
+  incomeLog:[],totalRevenue:2000,ivyGreen:0,dadFund:0,
+  pipeline:[
+    {name:'India @indianiorxo',platform:'X',status:'signed',notes:'57K followers, $2K/month'},
+    {name:'Jada (Destiny)',platform:'OF/X',status:'signed',notes:'50/50 ops partner'},
+    {name:'Angel @itsAngeldior',platform:'X',status:'warm',notes:'1.6K followers, SFW'}
+  ],
+  scheduleItems:[],freedomMilestones:{},
+  journalMain:'',journalGratitude:'',journalWins:'',journalHistory:[],
+  sovereignResponse:'',boysLetters:[],performanceNotes:{india:[],jada:[]},
+  journalPromptIdx:0,sovereignPromptIdx:0
+};
+
+let S={...DEF};
+
+const loadState=()=>{try{const r=localStorage.getItem('sovereign_v3');if(r)S={...DEF,...JSON.parse(r)};}catch(e){}};
+const saveState=()=>{try{localStorage.setItem('sovereign_v3',JSON.stringify(S));}catch(e){}};
+const getToday=()=>{const d=new Date();return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;};
+
+function checkDailyReset(){
+  const today=getToday();
+  if(S.lastActiveDate!==today){
+    const prev=S.lastActiveDate;
+    if(prev){
+      const done=Object.keys(S.completed||{}).length;
+      if(done>=5){const diff=(new Date(today)-new Date(prev))/86400000;S.streak=diff<=1?(S.streak||0)+1:1;}
+      else S.streak=0;
+    }
+    S.completed={};S.completedDate={};S.bonusTodayXP=0;S.dmCount=0;
+    S.hijackIndia=0;S.hijackJada=0;S.energy=0;S.p1='';S.p2='';S.p3='';S.dailyRating=0;
+    S.lastActiveDate=today;saveState();
+  }
+}
+
+// ── XP ─────────────────────────────────────────────────────────────────────
+function calcTotalXP(){
+  let xp=S.bonusXP||0;
+  ALL_QUESTS.forEach(q=>{if((S.completed||{})[q.id])xp+=q.xp;});
+  Object.keys(S.freedomMilestones||{}).forEach(k=>{if(S.freedomMilestones[k])xp+=50;});
+  xp+=(S.bonusTodayXP||0)+(S.dmCount||0);
+  if((S.dmCount||0)>=50)xp+=50;
+  return xp;
+}
+const calcLevel=xp=>Math.floor(xp/200)+1;
+const getRank=level=>RANK_LEVELS.find(r=>level>=r.min&&level<=r.max)||RANK_LEVELS[RANK_LEVELS.length-1];
+function calcTodayXP(){
+  const today=getToday();let xp=S.bonusTodayXP||0;
+  ALL_QUESTS.forEach(q=>{if((S.completed||{})[q.id]&&(S.completedDate||{})[q.id]===today)xp+=q.xp;});
+  xp+=S.dmCount||0;return xp;
+}
+function calcStats(){
+  let str=0,intel=0,end=0,cha=0;
+  ALL_QUESTS.forEach(q=>{
+    if(!(S.completed||{})[q.id])return;
+    if(q.cat==='body'||q.cat==='legacy')str+=q.xp;
+    if(q.cat==='mind')intel+=q.xp;
+    if(q.cat==='body')end+=q.xp;
+    if(q.cat==='hunt'||q.cat==='bond')cha+=q.xp;
+  });
+  return{str:Math.min(99,Math.floor(str/3)),intel:Math.min(99,Math.floor(intel/3)),end:Math.min(99,Math.floor(end/3)),cha:Math.min(99,Math.floor(cha/3))};
+}
+const calcCat=cat=>ALL_QUESTS.filter(q=>(S.completed||{})[q.id]&&q.cat===cat).reduce((a,q)=>a+q.xp,0);
+function calcMomentum(){
+  const done=Object.keys(S.completed||{}).length;
+  return Math.min(100,Math.round((done/ALL_QUESTS.length)*60+Math.min(40,((S.dmCount||0)/50)*40)));
+}
+const getMomLabel=m=>m<20?'COLD':m<40?'WARMING':m<70?'BUILDING':m<85?'HIGH MOMENTUM':'SOVEREIGN PACE';
+
+// ── HUNTER CARD ────────────────────────────────────────────────────────────
+let _prevLvl=0;
+function renderCard(){
+  const xp=calcTotalXP(),level=calcLevel(xp),rank=getRank(level);
+  const xpIn=xp-(level-1)*200,xpPct=Math.min(100,(xpIn/200)*100);
+  const st=calcStats(),mom=calcMomentum(),done=Object.keys(S.completed||{}).length;
+  const set=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v;};
+  set('hc-lvl',level);
+  const re=document.getElementById('hc-rank');
+  if(re){re.textContent=rank.label;re.className=`rank-badge ${rank.cls}`;}
+  const xb=document.getElementById('hc-xp-bar');if(xb)xb.style.width=xpPct+'%';
+  set('hc-xp-lbl',`${xpIn} / 200 XP`);
+  const se=document.getElementById('hc-stats');
+  if(se)se.innerHTML=`     <div class="stat-box"><div class="stat-val">${st.str}</div><div class="stat-lbl">STR</div></div>     <div class="stat-box"><div class="stat-val" style="color:var(--purple2)">${st.intel}</div><div class="stat-lbl">INT</div></div>     <div class="stat-box"><div class="stat-val" style="color:var(--green)">${st.end}</div><div class="stat-lbl">END</div></div>     <div class="stat-box"><div class="stat-val" style="color:var(--pink)">${st.cha}</div><div class="stat-lbl">CHA</div></div>`;
+  const mc=mom>=70?'chip-m-green':mom>=40?'chip-m-gold':'chip-m-red';
+  const ce=document.getElementById('hc-chips');
+  if(ce)ce.innerHTML=`     <div class="chip chip-streak">🔥 ${S.streak||0} DAY</div>     <div class="chip chip-xp">⚡ ${calcTodayXP()} XP</div>     <div class="chip chip-done">✓ ${done} DONE</div>     <div class="chip ${mc}">${mom}% ${getMomLabel(mom)}</div>`;
+  const sc=document.getElementById('hc-scores');
+  if(sc)sc.innerHTML=`     <div class="score-item"><div class="score-lbl">HUNT</div><div class="score-val" style="color:var(--pink)">${calcCat('hunt')}</div></div>     <div class="score-item"><div class="score-lbl">BODY</div><div class="score-val" style="color:var(--blue2)">${calcCat('body')}</div></div>     <div class="score-item"><div class="score-lbl">MIND</div><div class="score-val" style="color:var(--purple2)">${calcCat('mind')}</div></div>`;
+  if(_prevLvl>0&&level>_prevLvl)showLvlUp(level,rank);
+  _prevLvl=level;
+}
+
+function showLvlUp(level,rank){
+  const m=document.getElementById('lvlmodal');
+  const n=document.getElementById('lu-num');const r=document.getElementById('lu-rank');const msg=document.getElementById('lu-msg');
+  if(n)n.textContent=level;if(r)r.textContent=rank.label;
+  if(msg)msg.textContent=LU_MSGS[level%LU_MSGS.length];
+  if(m)m.classList.add('show');sLevel();
+}
+function closeLvl(){const m=document.getElementById('lvlmodal');if(m)m.classList.remove('show');}
+
+// ── TOAST ──────────────────────────────────────────────────────────────────
+let _tt;
+function toast(msg){
+  const t=document.getElementById('toast');if(!t)return;
+  t.textContent=msg;t.classList.add('show');
+  clearTimeout(_tt);_tt=setTimeout(()=>t.classList.remove('show'),1800);
+}
+
+// ── NAV ────────────────────────────────────────────────────────────────────
+let _tab='briefing';
+function initNav(){
+  const tb=document.getElementById('tabbar'),bn=document.getElementById('bnav');
+  if(!tb||!bn)return;
+  tb.innerHTML=TABS.map(t=>`<button class="tab${t.id===_tab?' active':''}" data-tab="${t.id}" onclick="switchTab('${t.id}')">${t.label}</button>`).join('');
+  bn.innerHTML=TABS.map(t=>`<button class="bnav-btn${t.id===_tab?' active':''}" data-tab="${t.id}" onclick="switchTab('${t.id}')"><span class="bicon">${t.icon}</span><span class="blbl">${t.label.substring(0,3)}</span></button>`).join('');
+}
+function switchTab(id){
+  _tab=id;
+  document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));
+  document.querySelectorAll('.bnav-btn').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));
+  const at=document.querySelector('.tab.active');if(at)at.scrollIntoView({inline:'center',behavior:'smooth'});
+  renderTab();
+}
+function renderTab(){
+  const c=document.getElementById('content');if(!c)return;
+  const fns={briefing:rBriefing,hunt:rHunt,empire:rEmpire,body:rBody,mind:rMind,legacy:rLegacy,bond:rBond,vault:rVault,code:rCode,journal:rJournal,sovereign:rSovereign};
+  const fn=fns[_tab];if(fn)fn(c);
+}
+
+// ── QUEST BUILDER ──────────────────────────────────────────────────────────
+const _deb={};
+function questToggle(id){
+  if(_deb[id])return;_deb[id]=true;setTimeout(()=>delete _deb[id],400);
+  const c=S.completed||{};
+  if(c[id]){delete c[id];delete(S.completedDate||{})[id];sUndo();}
+  else{c[id]=true;if(!S.completedDate)S.completedDate={};S.completedDate[id]=getToday();sDone();toast('+XP GAINED');}
+  S.completed=c;saveState();renderCard();renderTab();
+}
+function milestoneToggle(id){
+  const fm=S.freedomMilestones||{};
+  if(fm[id])delete fm[id];else{fm[id]=true;sDone();toast('+50 XP MILESTONE');}
+  S.freedomMilestones=fm;saveState();renderCard();renderTab();
+}
+function buildQuests(quests){
+  const groups={},order=[];
+  quests.forEach(q=>{const g=q.group||'General';if(!groups[g]){groups[g]=[];order.push(g);}groups[g].push(q);});
+  return order.map(g=>`     <div class="qgroup">       <div class="qgroup-title">${g.toUpperCase()}</div>       ${groups[g].map(q=>{         const done=!!(S.completed||{})[q.id];         return `<div class="qitem${done?' done':''}${q.critical?' crit':''}" onclick="questToggle('${q.id}')">
+          <div class="qcheck">${done?'✓':''}</div>
+          <div>
+            <div class="qname">${q.name}</div>
+            <div class="qxp">+${q.xp} XP${q.critical?'<span class="qcrit"> ◈ CRITICAL</span>':''}</div>
+          </div>
+        </div>`;       }).join('')}     </div>`).join('');
+}
+
+// ── BRIEFING ───────────────────────────────────────────────────────────────
+function getAlert(mom){
+  const c=S.completed||{},h=new Date().getHours();
+  if(!c['lq13'])return{cls:'ac-crit',color:'var(--red)',type:'CRITICAL',msg:'Custody filing for Amour and Sire not completed. NJ Legal Services. Non-negotiable.'};
+  if(S.lastPostIndia!==getToday()&&S.lastPostJada!==getToday()&&h>=10)return{cls:'ac-crit',color:'var(--red)',type:'CRITICAL',msg:'Neither India nor Jada has posted today. Content drives revenue.'};
+  if((S.dmCount||0)<20&&h>=14)return{cls:'ac-warn',color:'var(--gold)',type:'WARNING',msg:'DMs under 20 by 2PM. Open the DMs now.'};
+  if(mom>=70)return{cls:'ac-good',color:'var(--green)',type:'SOVEREIGN PACE',msg:`Momentum at ${mom}%. ${Object.keys(c).length} quests done. Keep the pace.`};
+  return{cls:'ac-info',color:'var(--purple)',type:'SYSTEM',msg:`Momentum: ${mom}% · Quests: ${Object.keys(c).length} · DMs: ${S.dmCount||0}`};
+}
+function rBriefing(el){
+  const day=new Date().getDay(),mom=calcMomentum(),al=getAlert(mom);
+  const mc=mom>=70?'var(--green)':mom>=40?'var(--gold)':'var(--red)';
+  const ivyPct=Math.min(100,Math.round(((S.ivyGreen||0)/4000)*100));
+  const signed=(S.pipeline||[]).filter(p=>p.status==='signed').length;
+  el.innerHTML=`<div class="panel">     <div class="boys-prompt">       <div class="bp-text">${BOYS_PROMPTS[day%BOYS_PROMPTS.length]}</div>       <div class="bp-names">◈ AMOUR & SIRE</div>     </div>     <div class="alert-card ${al.cls}">       <div class="alert-lbl" style="color:${al.color}">${al.type}</div>       <div class="alert-txt">${al.msg}</div>     </div>     <div class="card">       <div class="sec-title">MOMENTUM SCORE</div>       <div style="font-family:'Orbitron',monospace;font-size:44px;font-weight:900;color:${mc};text-align:center;line-height:1;margin:6px 0">${mom}</div>       <div style="text-align:center;font-family:'Share Tech Mono',monospace;font-size:9px;color:${mc};letter-spacing:3px;margin-bottom:8px">${getMomLabel(mom)}</div>       <div class="mom-bar"><div class="mom-fill" style="width:${mom}%;background:${mc}"></div></div>     </div>     <div class="card">       <div class="sec-title">GAP ANALYSIS</div>       <div class="grid2">         <div class="scard"><div class="scard-lbl">REVENUE NOW</div><div class="scard-val" style="color:var(--green)">$${(S.totalRevenue||2000).toLocaleString()}</div><div class="scard-sub">Target $15K</div></div>         <div class="scard"><div class="scard-lbl">MONTHLY GAP</div><div class="scard-val" style="color:var(--red)">$${Math.max(0,15000-(S.totalRevenue||0)).toLocaleString()}</div><div class="scard-sub">to freedom</div></div>         <div class="scard"><div class="scard-lbl">IVY GREEN</div><div class="scard-val" style="color:var(--gold)">$${(S.ivyGreen||0).toLocaleString()}</div><div class="scard-sub">of $4,000</div></div>         <div class="scard"><div class="scard-lbl">CREATORS</div><div class="scard-val">${signed}</div><div class="scard-sub">of 8-10 goal</div></div>       </div>     </div>     <div class="card">       <div class="sec-title">CREATOR HEALTH</div>       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px">         <div><span class="cdot ${S.lastPostIndia===getToday()?'cdot-g':'cdot-r'}"></span><b>India @indianiorxo</b></div>         <span style="font-family:'Share Tech Mono',monospace;font-size:9px;color:var(--green)">$${(S.revenue||{india:2000}).india.toLocaleString()}/mo</span>       </div>       <div class="pbar-wrap" style="margin-bottom:8px"><div class="pbar pb-green" style="width:${Math.min(100,Math.round(((S.revenue||{india:2000}).india/5000)*100))}%"></div></div>       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px">         <div><span class="cdot ${S.lastPostJada===getToday()?'cdot-g':'cdot-r'}"></span><b>Jada (Destiny)</b></div>         <span style="font-family:'Share Tech Mono',monospace;font-size:9px;color:var(--green)">$${(S.revenue||{jada:0}).jada.toLocaleString()}/mo</span>       </div>       <div class="pbar-wrap"><div class="pbar pb-green" style="width:${Math.min(100,Math.round(((S.revenue||{jada:0}).jada/5000)*100))}%"></div></div>     </div>     <div class="card">       <div class="sec-title">IVY GREEN FUND</div>       <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:5px">         <div class="ivy-saved">$${(S.ivyGreen||0).toLocaleString()}</div>         <div class="ivy-goal">/ $4,000</div>       </div>       <div class="pbar-wrap" style="height:10px"><div class="pbar pb-green" style="width:${ivyPct}%"></div></div>       <div style="font-family:'Share Tech Mono',monospace;font-size:8px;color:var(--white3);margin-top:4px">${ivyPct}% · Hackensack NJ</div>     </div>     <div class="card">       <div class="sec-title">MORNING CHECK-IN</div>       <label>ENERGY LEVEL</label>       <div class="rate-btns" style="margin-bottom:11px">         ${[1,2,3,4,5,6,7,8,9,10].map(e=>`<div class="rate-btn${(S.energy||0)===e?' sel':''}" onclick="setEnergy(${e})">${e}</div>`).join('')}       </div>       <div class="frow"><label>PRIORITY 1</label><input type="text" value="${(S.p1||'').replace(/"/g,'&quot;')}" oninput="S.p1=this.value;saveState()" placeholder="Most important thing today..."></div>       <div class="frow"><label>PRIORITY 2</label><input type="text" value="${(S.p2||'').replace(/"/g,'&quot;')}" oninput="S.p2=this.value;saveState()" placeholder="Second priority..."></div>       <div class="frow"><label>PRIORITY 3</label><input type="text" value="${(S.p3||'').replace(/"/g,'&quot;')}" oninput="S.p3=this.value;saveState()" placeholder="Third priority..."></div>       <button class="btn btn-primary" style="width:100%" onclick="lockInDay()">◈ LOCK IN THE DAY +25 XP</button>     </div>   </div>`;
+}
+const setEnergy=v=>{S.energy=v;saveState();renderTab();};
+function lockInDay(){S.bonusTodayXP=(S.bonusTodayXP||0)+25;S.bonusXP=(S.bonusXP||0)+25;saveState();renderCard();renderTab();toast('+25 XP LOCKED IN');}
+
+// ── HUNT ───────────────────────────────────────────────────────────────────
+let _hc='india';
+function rHunt(el){
+  const dmPct=Math.min(100,Math.round(((S.dmCount||0)/50)*100));
+  const curH=_hc==='india'?(S.hijackIndia||0):(S.hijackJada||0);
+  const pl=S.pipeline||[];
+  el.innerHTML=`<div class="panel">     <div class="card">       <div class="sec-title">DM COUNTER</div>       <div class="counter-big" id="dm-num">${S.dmCount||0}</div>       <div style="text-align:center;font-family:'Share Tech Mono',monospace;font-size:9px;color:var(--white3);margin-bottom:7px">${dmPct}% of 50/day goal</div>       <div class="pbar-wrap" style="height:9px;margin-bottom:8px"><div class="pbar pb-pink" style="width:${dmPct}%"></div></div>       <div class="counter-btns">         <div class="cbtn" onclick="addDM(1)">+1</div>         <div class="cbtn" onclick="addDM(5)">+5</div>         <div class="cbtn" onclick="addDM(10)">+10</div>       </div>       <div style="text-align:center;margin-top:4px"><div class="creset" onclick="resetDM()">RESET TODAY</div></div>     </div>     <div class="card">       <div class="sec-title">POST HIJACKING</div>       <div class="creator-toggle">         <div class="ctbtn${_hc==='india'?' active':''}" onclick="setHC('india')">INDIA</div>         <div class="ctbtn${_hc==='jada'?' active':''}" onclick="setHC('jada')">JADA</div>       </div>       <div style="font-family:'Orbitron',monospace;font-size:36px;font-weight:900;color:var(--blue2);text-align:center;margin:5px 0">${curH}<span style="font-size:14px;color:var(--white3)">/10</span></div>       <div class="pbar-wrap" style="margin-bottom:8px"><div class="pbar pb-purple" style="width:${Math.min(100,curH*10)}%"></div></div>       <div class="counter-btns">         <div class="cbtn" style="background:rgba(68,136,255,0.08);border-color:rgba(68,136,255,0.25);color:var(--blue2)" onclick="addHijack(1)">+1</div>         <div class="cbtn" style="background:rgba(68,136,255,0.08);border-color:rgba(68,136,255,0.25);color:var(--blue2)" onclick="addHijack(5)">+5</div>       </div>     </div>     ${buildQuests(HUNT_QUESTS)}     <div class="card">       <div class="sec-title">CREATOR PIPELINE</div>       <div style="font-family:'Share Tech Mono',monospace;font-size:9px;color:var(--white3);margin-bottom:7px">${pl.filter(p=>p.status==='signed').length} SIGNED · GOAL: 8-10</div>       <div class="pbar-wrap" style="margin-bottom:10px"><div class="pbar pb-purple" style="width:${Math.min(100,Math.round((pl.filter(p=>p.status==='signed').length/9)*100))}%"></div></div>       ${pl.map((p,i)=>`
+        <div class="pipeline-item">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start">
+            <div><div class="pl-name">${p.name}</div><div class="pl-meta">${p.platform} · ${p.notes||''}</div></div>
+            <button onclick="removePL(${i})" style="background:rgba(255,51,68,0.08);border:1px solid rgba(255,51,68,0.2);color:var(--red);border-radius:4px;padding:2px 7px;font-size:9px;cursor:pointer">✕</button>
+          </div>
+          <span class="pl-status ps-${p.status}">${p.status.toUpperCase()}</span>
+        </div>`).join('')}       <div style="margin-top:10px">         <div class="frow2">           <div><label>NAME</label><input type="text" id="pl-n" placeholder="Creator name..."></div>           <div><label>PLATFORM</label><input type="text" id="pl-p" placeholder="X, IG, OF..."></div>         </div>         <div class="frow2">           <div><label>STATUS</label><select id="pl-s"><option value="cold">Cold</option><option value="warm">Warm</option><option value="interested">Interested</option><option value="signed">Signed</option></select></div>           <div><label>NOTES</label><input type="text" id="pl-no" placeholder="Notes..."></div>         </div>         <button class="btn btn-ghost" style="width:100%;font-size:9px" onclick="addPL()">+ ADD CREATOR</button>       </div>     </div>   </div>`;
+}
+function addDM(n){S.dmCount=(S.dmCount||0)+n;saveState();const e=document.getElementById('dm-num');if(e)e.textContent=S.dmCount;renderCard();}
+function resetDM(){S.dmCount=0;saveState();renderTab();}
+const setHC=c=>{_hc=c;renderTab();};
+function addHijack(n){if(_hc==='india')S.hijackIndia=(S.hijackIndia||0)+n;else S.hijackJada=(S.hijackJada||0)+n;saveState();renderTab();}
+function addPL(){const n=document.getElementById('pl-n');if(!n||!n.value.trim()){alert('Enter a name.');return;}const pl=S.pipeline||[];pl.push({name:n.value.trim(),platform:(document.getElementById('pl-p')||{}).value||'',status:(document.getElementById('pl-s')||{}).value||'cold',notes:(document.getElementById('pl-no')||{}).value||''});S.pipeline=pl;saveState();renderTab();}
+function removePL(i){const pl=S.pipeline||[];pl.splice(i,1);S.pipeline=pl;saveState();renderTab();}
+
+// ── EMPIRE ─────────────────────────────────────────────────────────────────
+let _ec='india';
+function rEmpire(el){
+  const rev=S.revenue||{india:2000,jada:0},total=rev.india+rev.jada;
+  const cRev=_ec==='india'?rev.india:rev.jada,cCon=_ec==='india'?S.contractIndia:S.contractJada;
+  const cGoal=Math.min(100,Math.round((cRev/5000)*100));
+  const notes=((S.performanceNotes||{})[_ec]||[]).slice(-5).reverse();
+  const items=S.scheduleItems||[];const byDay={};
+  items.forEach(it=>{if(!byDay[it.day])byDay[it.day]=[];byDay[it.day].push(it);});
+  const days=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+  el.innerHTML=`<div class="panel">     <div class="card">       <div class="sec-title">VELDT MANAGEMENT</div>       <div class="grid2">         <div class="scard"><div class="scard-lbl">CREATORS</div><div class="scard-val">${(S.pipeline||[]).filter(p=>p.status==='signed').length}</div><div class="scard-sub">signed</div></div>         <div class="scard"><div class="scard-lbl">COMBINED</div><div class="scard-val" style="color:var(--green)">$${total.toLocaleString()}</div><div class="scard-sub">/month</div></div>         <div class="scard"><div class="scard-lbl">VELDT 35%</div><div class="scard-val" style="color:var(--gold)">$${Math.round(total*.35).toLocaleString()}</div><div class="scard-sub">/month</div></div>         <div class="scard"><div class="scard-lbl">GAP TO $15K</div><div class="scard-val" style="color:var(--red)">$${Math.max(0,15000-total).toLocaleString()}</div><div class="scard-sub">remaining</div></div>       </div>     </div>     <div class="card">       <div class="sec-title">CREATOR PANEL</div>       <div class="creator-toggle">         <div class="ctbtn${_ec==='india'?' active':''}" onclick="setEC('india')">INDIA</div>         <div class="ctbtn${_ec==='jada'?' active':''}" onclick="setEC('jada')">JADA</div>       </div>       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px">         <div style="font-family:'Orbitron',monospace;font-size:22px;font-weight:700;color:var(--green)">$${cRev.toLocaleString()}</div>         <span class="${cCon?'tag-signed':'tag-pending'}" onclick="toggleCon('${_ec}')" style="cursor:pointer">${cCon?'SIGNED':'PENDING'}</span>       </div>       <div class="pbar-wrap" style="margin-bottom:5px"><div class="pbar pb-green" style="width:${cGoal}%"></div></div>       <div style="font-family:'Share Tech Mono',monospace;font-size:8px;color:var(--white3);margin-bottom:11px">${cGoal}% of $5,000 goal</div>       <div class="frow"><label>UPDATE REVENUE</label>         <div style="display:flex;gap:7px"><input type="number" id="emp-rev" placeholder="New monthly amount..." style="flex:1"><button class="btn btn-green btn-sm" onclick="updateRev()">UPDATE</button></div>       </div>       <label>ADD PERFORMANCE NOTE</label>       <div style="display:flex;gap:7px;margin-bottom:7px">         <select id="note-type" style="width:85px;flex-shrink:0"><option value="win">WIN</option><option value="focus">FOCUS</option><option value="action">ACTION</option></select>         <input type="text" id="note-txt" placeholder="Note..." style="flex:1">         <button class="btn btn-ghost btn-sm" onclick="addNote()">ADD</button>       </div>       ${notes.map(n=>`<div class="note-item note-${n.type}">${n.text}</div>`).join('')}     </div>     <div class="card">       <div class="sec-title">CONTENT SCHEDULE</div>       <div class="frow2">         <div><label>DAY</label><select id="sch-day"><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option></select></div>         <div><label>TIME</label><input type="time" id="sch-time"></div>       </div>       <div class="frow2">         <div><label>CREATOR</label><select id="sch-cr"><option value="india">India</option><option value="jada">Jada</option></select></div>         <div><label>PLATFORM</label><select id="sch-pl"><option>X</option><option>IG</option><option>OF</option></select></div>       </div>       <div class="frow"><label>DESCRIPTION</label><input type="text" id="sch-desc" placeholder="What to post..."></div>       <button class="btn btn-ghost" style="width:100%;font-size:9px" onclick="addSch()">+ ADD</button>       ${days.filter(d=>byDay[d]&&byDay[d].length>0).map(d=>`
+        <div style="margin-top:8px">
+          <div style="font-family:'Orbitron',monospace;font-size:9px;color:var(--blue2);letter-spacing:2px;margin-bottom:5px">${d.toUpperCase()}</div>
+          ${byDay[d].map(it=>`<div class="sch-item"><div><div class="sch-time">${it.time||''} · ${it.platform||''} · ${(it.creator||'').toUpperCase()}</div><div class="sch-desc">${it.desc||''}</div></div></div>`).join('')}
+        </div>`).join('')}     </div>   </div>`;
+}
+const setEC=c=>{_ec=c;renderTab();};
+function toggleCon(c){if(c==='india')S.contractIndia=!S.contractIndia;else S.contractJada=!S.contractJada;saveState();renderTab();}
+function updateRev(){const e=document.getElementById('emp-rev');if(!e||!e.value)return;const v=parseFloat(e.value);if(isNaN(v))return;const r=S.revenue||{india:2000,jada:0};r[_ec]=v;S.revenue=r;S.totalRevenue=(r.india||0)+(r.jada||0);saveState();renderTab();}
+function addNote(){const t=document.getElementById('note-type'),tx=document.getElementById('note-txt');if(!tx||!tx.value.trim())return;const n=S.performanceNotes||{india:[],jada:[]};if(!n[_ec])n[_ec]=[];n[_ec].push({type:(t||{}).value||'win',text:tx.value.trim()});S.performanceNotes=n;tx.value='';saveState();renderTab();}
+function addSch(){const d=document.getElementById('sch-desc');if(!d||!d.value.trim()){alert('Add a description.');return;}const items=S.scheduleItems||[];items.push({day:(document.getElementById('sch-day')||{}).value||'Monday',time:(document.getElementById('sch-time')||{}).value||'',creator:(document.getElementById('sch-cr')||{}).value||'india',platform:(document.getElementById('sch-pl')||{}).value||'X',desc:d.value.trim()});S.scheduleItems=items;d.value='';saveState();renderTab();}
+
+// ── BODY / MIND / BOND ─────────────────────────────────────────────────────
+const rBody=el=>{el.innerHTML=`<div class="panel">${buildQuests(BODY_QUESTS)}</div>`;};
+const rMind=el=>{el.innerHTML=`<div class="panel">${buildQuests(MIND_QUESTS)}</div>`;};
+function rBond(el){
+  el.innerHTML=`<div class="panel">     <div class="bond-banner">       <div class="bb-title">KING TATE & HAILEY</div>       <div class="bb-sub">TAKING IT SLOW · SHOWING UP · BUILDING SOMETHING REAL</div>     </div>     <div class="card" style="background:rgba(255,40,120,0.03);border-color:rgba(255,40,120,0.12)">       <div style="font-size:13px;color:var(--white2);line-height:1.6">No conflict. No pressure. One genuine moment at a time.</div>     </div>     ${buildQuests(BOND_QUESTS)}     <div class="card" style="background:rgba(255,40,120,0.02);border-color:rgba(255,40,120,0.08)">       <div style="font-size:13px;color:var(--white2);line-height:1.6;font-style:italic">Protecting this relationship protects your sons. Amour and Sire need both parents steady.</div>     </div>   </div>`;
+}
+
+// ── LEGACY ─────────────────────────────────────────────────────────────────
+function rLegacy(el){
+  const fm=S.freedomMilestones||{};
+  const letters=(S.boysLetters||[]).slice(-3).reverse();
+  el.innerHTML=`<div class="panel">     ${buildQuests(LEGACY_QUESTS)}     <div class="card">       <div class="sec-title">FREEDOM MILESTONES</div>       ${FREEDOM_MILESTONES.map(m=>`
+        <div class="milestone-item${fm[m.id]?' done':''}" onclick="milestoneToggle('${m.id}')">
+          <div class="mcheck">${fm[m.id]?'✓':''}</div>
+          <div class="mlbl">${m.label}</div>
+          <div class="mxp">+50 XP</div>
+        </div>`).join('')}     </div>     <div class="card">       <div class="sec-title">LETTERS TO AMOUR & SIRE</div>       <textarea id="bl-input" rows="5" placeholder="Write to them. They will read this one day..."></textarea>       <button class="btn btn-primary" style="width:100%;margin:8px 0" onclick="saveLetter()">SAVE LETTER</button>       ${letters.map(l=>`<div class="boys-letter"><div class="bl-date">${l.date||''}</div><div>${(l.text||'').replace(/\n/g,'<br>')}</div></div>`).join('')}     </div>     <div class="card">       <div class="sec-title">DAD RETIREMENT FUND</div>       <div class="dad-fund">$${(S.dadFund||0).toLocaleString()}</div>       <div style="font-family:'Share Tech Mono',monospace;font-size:8px;color:var(--gold);letter-spacing:2px;margin-bottom:11px">BUILDING LEGACY</div>       <div style="display:flex;gap:7px">         <input type="number" id="dad-input" placeholder="Add amount..." style="flex:1">         <button class="btn btn-gold btn-sm" onclick="addDad()">+ ADD</button>       </div>     </div>   </div>`;
+
+}
+function saveLetter(){const e=document.getElementById(‘bl-input’);if(!e||!e.value.trim())return;const l=S.boysLetters||[];l.push({date:getToday(),text:e.value.trim()});S.boysLetters=l;e.value=’’;saveState();renderTab();}
+function addDad(){const e=document.getElementById(‘dad-input’);if(!e||!e.value)return;const v=parseFloat(e.value);if(!isNaN(v)){S.dadFund=(S.dadFund||0)+v;e.value=’’;saveState();renderTab();}}
+
+// ── VAULT ──────────────────────────────────────────────────────────────────
+function rVault(el){
+const tot=S.totalRevenue||2000,ivyPct=Math.min(100,Math.round(((S.ivyGreen||0)/4000)*100));
+const log=(S.incomeLog||[]).slice(-12).reverse();
+el.innerHTML=`<div class="panel">     <div class="rev-card">       <div style="font-family:'Share Tech Mono',monospace;font-size:8px;color:var(--green);letter-spacing:3px">TOTAL LOGGED REVENUE</div>       <div class="rev-big">$${tot.toLocaleString()}</div>       <div class="split-grid">         <div class="split-box"><div class="split-lbl">60% OPERATING</div><div class="split-val">$${Math.round(tot*.6).toLocaleString()}</div><div style="font-size:9px;color:var(--white3)">Chime</div></div>         <div class="split-box"><div class="split-lbl">30% SAVINGS</div><div class="split-val">$${Math.round(tot*.3).toLocaleString()}</div><div style="font-size:9px;color:var(--white3)">Vault</div></div>         <div class="split-box"><div class="split-lbl">10% GIVE</div><div class="split-val">$${Math.round(tot*.1).toLocaleString()}</div></div>       </div>     </div>     <div class="card">       <div class="sec-title">LOG INCOME</div>       <div class="frow"><label>SOURCE</label><input type="text" id="inc-src" placeholder="India DMs, Custom content..."></div>       <div class="frow2">         <div><label>AMOUNT</label><input type="number" id="inc-amt" placeholder="$0.00"></div>         <div><label>NOTE</label><input type="text" id="inc-note" placeholder="Optional..."></div>       </div>       <button class="btn btn-green" style="width:100%" onclick="logIncome()">+ LOG INCOME</button>     </div>     <div class="card">       <div class="sec-title">INCOME LOG</div>       ${log.length===0?`<div style="font-family:'Share Tech Mono',monospace;font-size:9px;color:var(--white3);text-align:center;padding:14px">No income logged yet.</div>`:''}       ${log.map(e=>`<div class="income-item"><div><div class="inc-src">${e.source||’’}</div><div class="inc-date">${e.date||’’}${e.note?’ · ‘+e.note:’’}</div></div><div class="inc-amt">$${(e.amount||0).toLocaleString()}</div></div>`).join('')}     </div>     <div class="card">       <div class="sec-title">IVY GREEN FUND</div>       <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:5px">         <div class="ivy-saved">$${(S.ivyGreen||0).toLocaleString()}</div>         <div class="ivy-goal">/ $4,000</div>       </div>       <div class="pbar-wrap" style="height:10px;margin-bottom:5px"><div class="pbar pb-green" style="width:${ivyPct}%"></div></div>       <div style="font-family:'Share Tech Mono',monospace;font-size:8px;color:var(--white3);margin-bottom:10px">${ivyPct}% · Hackensack NJ</div>       <div style="display:flex;gap:7px"><input type="number" id="ivy-in" placeholder="Add to fund..." style="flex:1"><button class="btn btn-green btn-sm" onclick="addIvy()">+ ADD</button></div>     </div>     <div class="card">       <div class="sec-title">REVENUE MILESTONES</div>       ${REVENUE_MILESTONES.map(m=>{const r=tot>=m.target,p=Math.min(100,Math.round((tot/m.target)*100));return `<div class="rm-item${r?' reached':''}"><div style="display:flex;justify-content:space-between"><div class="rm-lbl">${r?‘✓ ‘:’’}${m.label}</div><div style="font-family:'Share Tech Mono',monospace;font-size:8px;color:var(--white3)">$${m.target.toLocaleString()}</div></div><div class="rm-bar-wrap"><div class="rm-bar" style="width:${p}%"></div></div></div>`;}).join('')}     </div>     <div class="card" style="background:rgba(255,204,68,0.02);border-color:rgba(255,204,68,0.12)">       <div class="sec-title">DAD RETIREMENT</div>       <div class="dad-fund">$${(S.dadFund||0).toLocaleString()}</div>       <div style="font-family:'Share Tech Mono',monospace;font-size:8px;color:var(--gold);letter-spacing:2px;margin-bottom:10px">BUILDING LEGACY</div>       <div style="display:flex;gap:7px"><input type="number" id="dad-v-in" placeholder="Add amount..." style="flex:1"><button class="btn btn-gold btn-sm" onclick="addDadV()">+ ADD</button></div>     </div>     <div class="card">       <div class="sec-title">INVOICE GENERATOR</div>       <div class="frow"><label>CREATOR</label><input type="text" id="inv-cr" placeholder="India / Jada..."></div>       <div class="frow2">         <div><label>MONTH</label><input type="text" id="inv-mo" placeholder="April 2025"></div>         <div><label>REVENUE</label><input type="number" id="inv-rev" placeholder="$0.00"></div>       </div>       <button class="btn btn-ghost" style="width:100%;margin-bottom:8px" onclick="genInvoice()">GENERATE INVOICE</button>       <div id="inv-out"></div>     </div>   </div>`;
+}
+function logIncome(){const s=document.getElementById(‘inc-src’),a=document.getElementById(‘inc-amt’),n=document.getElementById(‘inc-note’);if(!a||!a.value)return;const v=parseFloat(a.value);if(isNaN(v))return;const l=S.incomeLog||[];l.push({source:(s||{}).value||’’,amount:v,note:(n||{}).value||’’,date:getToday()});S.incomeLog=l;S.totalRevenue=(S.totalRevenue||0)+v;if(s)s.value=’’;a.value=’’;if(n)n.value=’’;saveState();renderTab();renderCard();}
+function addIvy(){const e=document.getElementById(‘ivy-in’);if(!e||!e.value)return;const v=parseFloat(e.value);if(!isNaN(v)){S.ivyGreen=(S.ivyGreen||0)+v;e.value=’’;saveState();renderTab();}}
+function addDadV(){const e=document.getElementById(‘dad-v-in’);if(!e||!e.value)return;const v=parseFloat(e.value);if(!isNaN(v)){S.dadFund=(S.dadFund||0)+v;e.value=’’;saveState();renderTab();}}
+function genInvoice(){const c=document.getElementById(‘inv-cr’),m=document.getElementById(‘inv-mo’),r=document.getElementById(‘inv-rev’);if(!r||!r.value)return;const rev=parseFloat(r.value);if(isNaN(rev))return;const out=document.getElementById(‘inv-out’);if(out)out.innerHTML=`<div class="inv-out">━━━━━━━━━━━━━━━━━━━━━━━<br>VELDT MANAGEMENT · Paterson NJ<br>INVOICE — ${((m||{}).value||'').toUpperCase()}<br>Creator: ${((c||{}).value||'').toUpperCase()}<br>━━━━━━━━━━━━━━━━━━━━━━━<br>Total Revenue: $${rev.toLocaleString()}<br>Veldt 35%: $${Math.round(rev*.35).toLocaleString()}<br>Creator 65%: $${Math.round(rev*.65).toLocaleString()}<br>━━━━━━━━━━━━━━━━━━━━━━━<br>CashApp / Apple Pay · Due on receipt</div>`;}
+
+// ── CODE ───────────────────────────────────────────────────────────────────
+function rCode(el){
+el.innerHTML=`<div class="panel">     <div class="card">       <div class="sec-title">THE 10 LAWS</div>       ${LAWS.map(l=>`<div class="law-card"><div class="law-num">LAW ${l.num}</div><div class="law-title">${l.title}</div><div class="law-desc">${l.desc}</div></div>`).join('')}     </div>     <div class="card">       <div class="sec-title">PROJECT DIRECT CODE</div>       ${PROJECT_DIRECT.map((p,i)=>`<div class="pd-item"><span class="pd-num">${i+1}.</span>${p}</div>`).join('')}     </div>     ${buildQuests(CODE_QUESTS)}   </div>`;
+}
+
+// ── JOURNAL ────────────────────────────────────────────────────────────────
+function rJournal(el){
+const prompt=JOURNAL_PROMPTS[(S.journalPromptIdx||0)%JOURNAL_PROMPTS.length];
+const hist=(S.journalHistory||[]).slice(-5).reverse();
+el.innerHTML=`<div class="panel">     <div class="card">       <div class="sec-title">SOVEREIGN LOG</div>       <div class="j-prompt">${prompt}</div>       <textarea id="j-main" rows="6" placeholder="Write here...">${(S.journalMain||'').replace(/</g,'&lt;')}</textarea>       <div style="display:flex;gap:7px;margin-top:7px">         <button class="btn btn-ghost btn-sm" onclick="newPrompt()">NEW PROMPT</button>         <button class="btn btn-primary btn-sm" onclick="saveMain()">SAVE</button>       </div>     </div>     <div class="card">       <div class="sec-title">GRATITUDE</div>       <textarea id="j-grat" rows="4" placeholder="3 genuine things you are grateful for...">${(S.journalGratitude||'').replace(/</g,'&lt;')}</textarea>       <button class="btn btn-primary btn-sm" style="margin-top:7px" onclick="saveGrat()">SAVE</button>     </div>     <div class="card">       <div class="sec-title">WINS</div>       <textarea id="j-wins" rows="4" placeholder="What did I actually accomplish today...">${(S.journalWins||'').replace(/</g,'&lt;')}</textarea>       <button class="btn btn-primary btn-sm" style="margin-top:7px" onclick="saveWins()">SAVE</button>     </div>     <div class="card">       <div class="sec-title">SHADOW SELF LOG</div>       <div style="font-family:'Share Tech Mono',monospace;font-size:8px;color:var(--white3);letter-spacing:2px;margin-bottom:7px">WHERE THE SHADOW SHOWED UP TODAY — HONEST</div>       <textarea id="j-shadow" rows="4" placeholder="Name it honestly..."></textarea>       <button class="btn btn-primary btn-sm" style="margin-top:7px" onclick="saveShadow()">SAVE</button>       ${hist.length>0?`<div style="margin-top:10px">${hist.map(e=>`<div class="j-entry"><div class="j-entry-date">${e.date||''}</div><div class="j-entry-txt">${(e.text||'').replace(/</g,'&lt;')}</div></div>`).join(’’)}</div>`:''}     </div>   </div>`;
+}
+function newPrompt(){S.journalPromptIdx=((S.journalPromptIdx||0)+1)%JOURNAL_PROMPTS.length;saveState();renderTab();}
+function saveMain(){const e=document.getElementById(‘j-main’);if(e){S.journalMain=e.value;saveState();toast(‘JOURNAL SAVED’);}}
+function saveGrat(){const e=document.getElementById(‘j-grat’);if(e){S.journalGratitude=e.value;saveState();toast(‘GRATITUDE SAVED’);}}
+function saveWins(){const e=document.getElementById(‘j-wins’);if(e){S.journalWins=e.value;saveState();toast(‘WINS SAVED’);}}
+function saveShadow(){const e=document.getElementById(‘j-shadow’);if(!e||!e.value.trim())return;const h=S.journalHistory||[];h.push({date:getToday(),text:e.value.trim()});S.journalHistory=h;e.value=’’;saveState();renderTab();}
+
+// ── SOVEREIGN ──────────────────────────────────────────────────────────────
+function rSovereign(el){
+const day=new Date().getDay();
+const aff=[0,1,2,3].map(i=>AFFIRMATIONS[(day*4+i)%AFFIRMATIONS.length]);
+const sp=JOURNAL_PROMPTS[(S.sovereignPromptIdx||0)%JOURNAL_PROMPTS.length];
+const domains=[‘Veldt Operations’,‘Outreach & DMs’,‘Content Quality’,‘Body & Health’,‘Mental Clarity’,‘Fatherhood — Amour & Sire’,‘Financial Discipline’,‘Sovereign Mindset’];
+const wr=S.weeklyRatings||{};
+el.innerHTML=`<div class="panel">     <div class="card">       <div class="sec-title">DAILY RATING</div>       <div class="rate-btns">         ${[1,2,3,4,5,6,7,8,9,10].map(r=>`<div class="rate-btn${(S.dailyRating||0)===r?' sel':''}" onclick="setDR(${r})">${r}</div>`).join('')}       </div>     </div>     <div class="card">       <div class="sec-title">AFFIRMATIONS</div>       ${aff.map(a=>`<div class="aff-text">${a}</div>`).join('')}     </div>     <div class="card">       <div class="sec-title">WEEKLY ASSESSMENT</div>       ${domains.map((d,i)=>`
+<div class="domain-assess">
+<div class="domain-lbl">${d}</div>
+<div class="domain-btns">
+${[1,2,3,4,5,6,7,8,9,10].map(v=>`<div class="drate-btn${(wr['d'+i]||0)===v?' sel':''}" onclick="setWR('d${i}',${v})">${v}</div>`).join(’’)}
+</div>
+</div>`).join('')}     </div>     <div class="card">       <div class="sec-title">SOVEREIGN PROMPT</div>       <div class="j-prompt">${sp}</div>       <textarea id="sov-resp" rows="5" placeholder="Your response...">${(S.sovereignResponse||'').replace(/</g,'&lt;')}</textarea>       <div style="display:flex;gap:7px;margin-top:7px">         <button class="btn btn-ghost btn-sm" onclick="newSovPrompt()">NEW PROMPT</button>         <button class="btn btn-primary btn-sm" onclick="saveSovResp()">SAVE</button>       </div>     </div>   </div>`;
+}
+const setDR=v=>{S.dailyRating=v;saveState();renderTab();};
+function setWR(k,v){const wr=S.weeklyRatings||{};wr[k]=v;S.weeklyRatings=wr;saveState();renderTab();}
+function newSovPrompt(){S.sovereignPromptIdx=((S.sovereignPromptIdx||0)+1)%JOURNAL_PROMPTS.length;saveState();renderTab();}
+function saveSovResp(){const e=document.getElementById(‘sov-resp’);if(e){S.sovereignResponse=e.value;saveState();toast(‘RESPONSE SAVED’);}}
+
+// ── LOADER ─────────────────────────────────────────────────────────────────
+function initLoader(){
+const day=new Date().getDay();
+const qe=document.getElementById(‘l-quote’);
+if(qe)qe.textContent=’”’+DAILY_QUOTES[day%DAILY_QUOTES.length]+’”’;
+const loader=document.getElementById(‘loader’);
+if(loader)loader.addEventListener(‘click’,dismissLoader);
+setTimeout(dismissLoader,3500);
+setTimeout(()=>{const l=document.getElementById(‘loader’);if(l)l.classList.add(‘gone’);},6000);
+}
+function dismissLoader(){
+const l=document.getElementById(‘loader’);
+if(l){l.classList.add(‘out’);setTimeout(()=>l.classList.add(‘gone’),650);}
+sAwake();
+}
+
+// ── INIT ───────────────────────────────────────────────────────────────────
+loadState();
+checkDailyReset();
+initLoader();
+initNav();
+_prevLvl=calcLevel(calcTotalXP());
+renderCard();
+renderTab();
+</script>
+
+</body>
+</html>
